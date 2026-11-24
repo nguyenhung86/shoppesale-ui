@@ -410,7 +410,6 @@
             <option value="546034">Cake by VPBank (CAKE)</option>
             <option value="971025">Ví MoMo (MoMo)</option>
             <option value="971005">Viettel Money (VTL)</option>
-            <option value="970469">Ví ZaloPay (ZALOPAY)</option>
             <option value="970462">Ví ShopeePay (SHOPEEPAY)</option>
             <option value="971011">VNPT Money (VNP)</option>
           </select>
@@ -692,6 +691,15 @@
           let vietQrBin = activeBankBin;
           if (vietQrBin === "970468") vietQrBin = "971025";
           if (vietQrBin === "970454") vietQrBin = "971005";
+          if (vietQrBin === "970469") {
+            qrBox.innerHTML = `
+              <div style="color: #DC2626; font-size: 12px; text-align: center; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 600;">
+                <span>⚠️ Khách đang để Ví ZaloPay (không hỗ trợ chuyển khoản).</span>
+                <span style="font-size: 11px; color: var(--ink-soft); font-weight: 500;">Vui lòng báo khách đăng ký Ví MoMo hoặc ngân hàng khác, rồi chọn lại bên dưới.</span>
+              </div>
+            `;
+            return;
+          }
           const dynamicUrl = `https://img.vietqr.io/image/${vietQrBin}-${activeAccNum}-compact2.png?amount=${activeTotalTransferAmount}&accountName=${encodeURIComponent(activeUserName)}`;
           qrBox.innerHTML = `
             <div style="text-align: center; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
@@ -807,19 +815,21 @@
               } catch(e) {}
 
               // 2. Gửi lưu trực tiếp lên Google Sheets (lưu vào bảng Thanh toán hoa hồng cho mọi thiết bị, không tự thêm vào Danh bạ STK)
-              try {
-                payoutFetch(API_URL, {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    action: "save_bank_info",
-                    source: "payout_web",
-                    userId: activeUserId,
-                    bankBin: parsed.bankBin,
-                    bankAcc: parsed.accountNumber
-                  })
-                });
-              } catch(e) {}
+              if (parsed.bankBin !== "970469") {
+                try {
+                  payoutFetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      action: "save_bank_info",
+                      source: "payout_web",
+                      userId: activeUserId,
+                      bankBin: parsed.bankBin,
+                      bankAcc: parsed.accountNumber
+                    })
+                  });
+                } catch(e) {}
+              }
 
               switchQrTab("dynamic");
               hideLoading();
@@ -901,17 +911,19 @@
               switchQrTab("dynamic");
               
               // Đồng bộ ngược lên bảng Thanh toán hoa hồng nếu thấy local có mà Sheets chưa có
-              payoutFetch(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  action: "save_bank_info",
-                  source: "payout_web",
-                  userId: userId,
-                  bankBin: parsedCache.bankBin,
-                  bankAcc: parsedCache.accountNumber
-                })
-              });
+              if (parsedCache.bankBin !== "970469") {
+                payoutFetch(API_URL, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    action: "save_bank_info",
+                    source: "payout_web",
+                    userId: userId,
+                    bankBin: parsedCache.bankBin,
+                    bankAcc: parsedCache.accountNumber
+                  })
+                });
+              }
             }
           }
         } catch(e) {}
