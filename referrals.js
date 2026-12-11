@@ -3,7 +3,7 @@ function referrals() {
 }
 
 function referralProgram() {
-  const referralLink = 'https://zalo.me/g/b8lixpggmg0kmacdeeii';
+  const referralLink = 'https://zalo.me/g/poimkszeoxcaivjdmfab';
   const tiers = [
     ['Mỗi bạn', 'Có đơn đầu tiên hợp lệ', '10.000đ', 'mint', 'Cộng ngay ví cả 2 bạn'],
     ['Mốc 3', 'Từ 4 bạn có đơn trong tháng', '100.000đ', 'amber', 'Thưởng nóng thêm cuối tháng'],
