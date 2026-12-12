@@ -1,0 +1,333 @@
+body.zbp-modal-open {
+  overflow: hidden !important;
+}
+
+.zbp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.zbp-overlay.is-open {
+  opacity: 1;
+}
+
+.zbp-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 28px 28px 0 0;
+  padding: 12px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.22);
+  text-align: center;
+  box-sizing: border-box;
+  transform: translateY(36px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zbp-overlay.is-open .zbp-sheet {
+  transform: translateY(0);
+}
+
+@media (min-width: 560px) {
+  .zbp-overlay {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .zbp-sheet {
+    border-radius: 28px;
+    padding: 16px 26px 24px;
+    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.26);
+  }
+}
+
+.zbp-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: #d6dde6;
+  margin: 0 auto 18px;
+}
+
+.zbp-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.zbp-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.zbp-hero-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.zbp-icon-zalo {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #fff4ed;
+  border: 1px solid #ffedd5;
+  color: #f97316;
+  display: grid;
+  place-items: center;
+}
+
+.zbp-icon-arrow {
+  color: #94a3b8;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.zbp-icon-browser {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ff6b2b, #f04810);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 22px rgba(240, 72, 16, 0.28);
+}
+
+.zbp-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 8px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.zbp-subtitle {
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0 auto 18px;
+  max-width: 340px;
+}
+
+.zbp-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0 4px;
+  text-align: left;
+  list-style: none;
+}
+
+.zbp-benefit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+.zbp-benefit-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff1e6;
+  color: #f04810;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.zbp-btn-primary {
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ff6b2b, #f04810);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(240, 72, 16, 0.30);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zbp-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.zbp-fallback-note {
+  display: none;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ea580c;
+}
+
+.zbp-fallback-note.is-visible {
+  display: block;
+}
+
+.zbp-guide {
+  margin-top: 18px;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 18px;
+  padding: 14px 15px;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zbp-guide.is-highlighted {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.22);
+}
+
+.zbp-guide-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0 0 12px;
+}
+
+.zbp-step {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #334155;
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.zbp-step:last-of-type {
+  margin-bottom: 0;
+}
+
+.zbp-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff1e6;
+  color: #f04810;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.zbp-key-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.zbp-action-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #fff1e6;
+  color: #ea580c;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.zbp-btn-copy {
+  margin-top: 12px;
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.zbp-btn-copy:hover {
+  background: #f8fafc;
+}
+
+.zbp-btn-copy.is-copied {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #16a34a;
+}
+
+.zbp-dismiss-link {
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.zbp-dismiss-link:hover {
+  color: #64748b;
+}
