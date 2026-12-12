@@ -1,14 +1,40 @@
 let cachedLeaderboard = null;
 let currentMetric = "commission"; // Mặc định là lọc theo commission (Hoa hồng)
-const todayDate = new Date();
-let currentPeriod = "all"; // Mặc định là hiển thị Tất cả thời gian
+function getDefaultLeaderboardPeriod(dateInput) {
+  const d = dateInput instanceof Date ? dateInput : new Date();
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      month: "numeric",
+      year: "numeric"
+    }).formatToParts(d);
+    const m = parts.find(p => p.type === "month")?.value;
+    const y = parts.find(p => p.type === "year")?.value;
+    if (m && y) return `${Number(m)}-${Number(y)}`;
+  } catch (_) {}
+  return `${d.getMonth() + 1}-${d.getFullYear()}`;
+}
+
+function buildPeriodOptionsHtml(availablePeriods, selectedPeriod) {
+  const list = Array.isArray(availablePeriods) ? availablePeriods.slice() : [];
+  if (selectedPeriod && selectedPeriod !== "all" && !list.includes(selectedPeriod)) {
+    list.unshift(selectedPeriod);
+  }
+  let html = `<option value="all" ${selectedPeriod === 'all' ? 'selected' : ''}>Tất cả thời gian</option>`;
+  list.forEach(p => {
+    const parts = String(p).split('-');
+    html += `<option value="${p}" ${p === selectedPeriod ? 'selected' : ''}>Tháng ${parts[0]}/${parts[1]}</option>`;
+  });
+  return html;
+}
+
+let currentPeriod = getDefaultLeaderboardPeriod(); // Mặc định hiển thị tháng hiện tại (giờ VN)
 
 function leaderboardPage() {
-  const now = new Date();
-  const curM = now.getMonth() + 1;
-  const curY = now.getFullYear();
+  const defaultPeriod = getDefaultLeaderboardPeriod();
+  const curY = Number(defaultPeriod.split("-")[1]) || new Date().getFullYear();
   if (!currentPeriod) {
-    currentPeriod = "all";
+    currentPeriod = defaultPeriod;
   }
   const parts = currentPeriod.split("-");
   const periodText = currentPeriod === "all" ? "Tất cả" : `Tháng ${parts[0]}/${parts[1]}`;
@@ -263,12 +289,7 @@ function isLeaderboardCacheValid(cachedTimeMs) {
           setTimeout(() => {
             const selectEl = document.getElementById('leaderboard-period-select');
             if (selectEl) {
-              let optionsHtml = `<option value="all" ${currentPeriod === 'all' ? 'selected' : ''}>Tất cả thời gian</option>`;
-              parsedObj.availablePeriods.forEach(p => {
-                const parts = p.split('-');
-                optionsHtml += `<option value="${p}" ${p === currentPeriod ? 'selected' : ''}>Tháng ${parts[0]}/${parts[1]}</option>`;
-              });
-              selectEl.innerHTML = optionsHtml;
+              selectEl.innerHTML = buildPeriodOptionsHtml(parsedObj.availablePeriods, currentPeriod);
               selectEl.value = currentPeriod;
             }
           }, 0);
@@ -297,14 +318,7 @@ function isLeaderboardCacheValid(cachedTimeMs) {
           const btnEl = document.getElementById('leaderboard-period-btn');
           const heroSmall = document.getElementById('hero-period-small');
           if (selectEl) {
-            let optionsHtml = `<option value="all" ${currentPeriod === 'all' ? 'selected' : ''}>Tất cả thời gian</option>`;
-            response.availablePeriods.forEach(p => {
-              const parts = p.split('-');
-              const text = `Tháng ${parts[0]}/${parts[1]}`;
-              const selected = (p === currentPeriod) ? 'selected' : '';
-              optionsHtml += `<option value="${p}" ${selected}>${text}</option>`;
-            });
-            selectEl.innerHTML = optionsHtml;
+            selectEl.innerHTML = buildPeriodOptionsHtml(response.availablePeriods, currentPeriod);
             selectEl.value = currentPeriod;
           }
           if (btnEl) {
